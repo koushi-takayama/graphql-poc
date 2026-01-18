@@ -1,0 +1,25 @@
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  age: Int!
+}
+
+type Query {
+  # IDでユーザーを取得
+  user(id: ID!): User
+
+  # すべてのユーザーを取得
+  users: [User!]!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  age: Int!
+}
+
+type Mutation {
+  # 新しいユーザーを作成
+  createUser(input: CreateUserInput!): User!
+}
